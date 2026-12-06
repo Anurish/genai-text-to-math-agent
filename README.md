@@ -85,7 +85,7 @@ Never commit the key or place it in `README.md`.
 
 ## Deployment links
 
-GitHub repository: Not yet available.
+GitHub repository: https://github.com/Anurish/genai-text-to-math-agent
 
 Streamlit Community Cloud: Not yet deployed.
 

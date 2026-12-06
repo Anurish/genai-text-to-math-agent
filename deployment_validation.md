@@ -20,6 +20,8 @@ This record separates executed local/offline checks from platform tests that req
 - Offline unit tests: 7 tests passed.
 - Local Streamlit HTTP endpoint: returned HTTP 200 at `http://127.0.0.1:8501/`.
 - Local Streamlit interface: title and chat input rendered successfully.
+- Docker image: built successfully as `text-to-math-agent:local`.
+- Dockerized Streamlit endpoint: returned HTTP 200 at `http://127.0.0.1:7860/`.
 - Missing/placeholder credentials: a live OpenAI call was not executed.
 
 ## Security validation

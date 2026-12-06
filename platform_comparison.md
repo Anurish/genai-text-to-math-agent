@@ -51,4 +51,4 @@ Streamlit Community Cloud is preferable for the fastest public demo and simple P
 
 ## Actual deployment observations
 
-Actual deployment observations, URLs, build outcomes, and resource behavior must be added only after both platforms are executed and inspected. The repository currently contains local implementation and validation results only.
+The source was pushed to GitHub at https://github.com/Anurish/genai-text-to-math-agent. A Docker image built successfully and returned HTTP 200 on port 7860 locally. Streamlit Cloud and Hugging Face live deployment, URL, and runtime observations remain blocked until platform secret configuration and live log access are completed.
