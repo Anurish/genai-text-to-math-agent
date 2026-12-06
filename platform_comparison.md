@@ -39,7 +39,7 @@ Both platforms use the same Python dependency list in `requirements.txt`. Docker
 
 ## Secret management
 
-Use Streamlit Cloud Secrets for `OPENAI_API_KEY` on Streamlit Community Cloud. Use Hugging Face Spaces Secrets for the same variable on Hugging Face. No key belongs in source, Docker commands, logs, or documentation.
+Use Streamlit Cloud Secrets for `GROQ_API_KEY` on Streamlit Community Cloud. No key belongs in source, Docker commands, logs, or documentation.
 
 ## Hosting costs and resource limitations
 
@@ -51,4 +51,4 @@ Streamlit Community Cloud is preferable for the fastest public demo and simple P
 
 ## Actual deployment observations
 
-The source was pushed to GitHub at https://github.com/Anurish/genai-text-to-math-agent. A Docker image built successfully and returned HTTP 200 on port 7860 locally. Streamlit Community Cloud is live at https://genai-text-to-math-agent-dxkrz4vn8zgxry8p7sjzvn.streamlit.app/ and the interface loads. Live OpenAI tests are currently blocked by account quota/rate limits. Hugging Face live deployment remains to be completed.
+The source was pushed to GitHub at https://github.com/Anurish/genai-text-to-math-agent. Streamlit Community Cloud is live at https://genai-text-to-math-agent-dxkrz4vn8zgxry8p7sjzvn.streamlit.app/ and the interface loads. The app now uses Groq at the user's request; live Groq tests are pending a `GROQ_API_KEY` secret. Hugging Face Docker deployment was not pursued because the creation page required a paid plan for compute.

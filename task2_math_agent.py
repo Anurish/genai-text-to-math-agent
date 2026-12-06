@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_core.tools import tool
-from langchain_openai import ChatOpenAI
+from langchain_groq import ChatGroq
 from calculator import calculate
 
 @tool
@@ -13,10 +13,14 @@ def calculator(expression: str) -> str:
 
 def build_agent():
     load_dotenv()
-    key = os.getenv('OPENAI_API_KEY', '')
-    if not key or key == 'your_openai_api_key_here':
-        raise ValueError('Set OPENAI_API_KEY in .env before running.')
-    model = ChatOpenAI(model=os.getenv('OPENAI_MODEL', 'gpt-4o-mini'), temperature=0)
+    key = os.getenv('GROQ_API_KEY', '')
+    if not key:
+        raise ValueError('Set GROQ_API_KEY in .env or platform secrets before running.')
+    model = ChatGroq(
+        model=os.getenv('GROQ_MODEL', 'openai/gpt-oss-20b'),
+        temperature=0,
+        api_key=key,
+    )
     return create_agent(model=model, tools=[calculator], system_prompt=(
         'You are a math tutor. Interpret the problem and use the calculator for numerical work. '
         'Explain the equation, calculation and final answer with units in clear teaching steps. '
