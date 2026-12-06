@@ -1,5 +1,6 @@
 import os
 import streamlit as st
+from openai import APIConnectionError, AuthenticationError, RateLimitError
 from task2_math_agent import build_agent, solve
 
 try:
@@ -30,4 +31,16 @@ if question := st.chat_input('Enter your math problem'):
         st.session_state.history.extend([{'role': 'user', 'content': question},
                                          {'role': 'assistant', 'content': answer}])
     except Exception as exc:
-        st.error(f'Unable to solve: {type(exc).__name__}. Check your API configuration and try again.')
+        if isinstance(exc, RateLimitError):
+            st.error(
+                'OpenAI quota or rate limit reached. Add billing/credits or wait for '
+                'the rate limit to reset, then try again.'
+            )
+        elif isinstance(exc, AuthenticationError):
+            st.error('OpenAI authentication failed. Verify the OPENAI_API_KEY secret.')
+        elif isinstance(exc, APIConnectionError):
+            st.error('Unable to reach OpenAI. Check your connection and try again.')
+        elif isinstance(exc, ValueError):
+            st.error('OpenAI API key is not configured. Set OPENAI_API_KEY in platform secrets.')
+        else:
+            st.error('Unable to solve this problem right now. Please try again.')

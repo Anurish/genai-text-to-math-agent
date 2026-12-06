@@ -34,3 +34,10 @@ This record separates executed local/offline checks from platform tests that req
 ## Live deployment status
 
 No live URLs or live test outcomes are recorded until the Streamlit and Hugging Face deployments are reachable and successfully tested.
+
+## Runtime issue observed
+
+On 2026-12-07, a Streamlit request returned `OpenAIRateLimitError`. This confirms the
+provider request was attempted, but the OpenAI account or key had no usable quota/rate-limit
+capacity. The UI now displays a targeted quota/rate-limit message instead of exposing a raw
+provider exception.
