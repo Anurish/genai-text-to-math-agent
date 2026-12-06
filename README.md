@@ -76,14 +76,15 @@ Actual URLs will be added only after deployment and live testing.
 ## Testing and validation
 
 Executed local validation:
-- 7 offline unit tests passed.
+- 8 offline unit tests passed.
 - Local Streamlit endpoint returned HTTP 200.
 - Local interface title and chat input rendered.
+- Live Streamlit/Groq tests passed arithmetic, percentage, algebra, follow-up history, and invalid division-by-zero handling. See `deployment_validation.md`.
 
 Live test results are maintained in `deployment_validation.md`.
 
 ## Known limitations
 
-- A Groq API key is required for live agent responses.
+- A Groq API key with available quota is required for live agent responses.
 - Groq rate limits and model availability depend on the account and selected model.
 - Streamlit Community Cloud free resources may be limited or temporarily unavailable.

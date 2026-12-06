@@ -51,4 +51,4 @@ Streamlit Community Cloud is preferable for the fastest public demo and simple P
 
 ## Actual deployment observations
 
-The source was pushed to GitHub at https://github.com/Anurish/genai-text-to-math-agent. Streamlit Community Cloud is live at https://genai-text-to-math-agent-dxkrz4vn8zgxry8p7sjzvn.streamlit.app/ and the interface loads. The app now uses Groq at the user's request; live Groq tests are pending a `GROQ_API_KEY` secret. Hugging Face Docker deployment was not pursued because the creation page required a paid plan for compute.
+The source was pushed to GitHub at https://github.com/Anurish/genai-text-to-math-agent. Streamlit Community Cloud is live at https://genai-text-to-math-agent-dxkrz4vn8zgxry8p7sjzvn.streamlit.app/ and passed live arithmetic, percentage, algebra, follow-up, and invalid-input tests using Groq. Hugging Face Docker deployment was not pursued because the creation page required a paid plan for compute.
